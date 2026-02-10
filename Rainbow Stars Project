@@ -1,0 +1,88 @@
+import turtle as trtl
+
+# make background blue
+wn = trtl.Screen()
+wn.bgcolor("skyblue")
+wn.tracer(0) # Turn off animation for smooth movement
+
+# Setup rainbow
+rainbow = trtl.Turtle()
+rainbow.speed(0)
+rainbow.pensize(9)
+rainbow.hideturtle()
+
+# Draw the rainbow arches
+colors = ["orchid", "lightblue", "lightgreen", "gold", "pink", "hotpink"]
+radius, x_start, y_start = 90, 60, -20
+
+for i in range(6):
+    rainbow.penup()
+    rainbow.goto(x_start + (i * 10), y_start)
+    rainbow.setheading(90)
+    rainbow.pencolor(colors[i])
+    rainbow.pendown()
+    rainbow.circle(radius + (i * 10), 180)
+
+# Draw the clouds
+cloud_positions = [(-145, -40), (-195, -40), (25, -40), (75, -40)]
+rainbow.fillcolor("white")
+rainbow.pencolor("white")
+for cp in cloud_positions:
+    rainbow.penup()
+    rainbow.goto(cp)
+    rainbow.pendown()
+    rainbow.begin_fill()
+    rainbow.circle(40)
+    rainbow.end_fill()
+
+# Setup star animation
+artist = trtl.Turtle()
+artist.hideturtle()
+
+# create star positions
+stars = [
+    [200, 500, 50], 
+    [-300, 500, 200], 
+    [320, 500, -200], 
+    [300, 500, 350], 
+    [-350, 500, -250]
+]
+
+# create falling speed of stars
+fall_speed = 0.5 
+
+# create falling stars loop
+falling = True
+while falling:
+    artist.clear()
+    still_moving = False
+    
+    for star in stars:
+        # Move to position
+        artist.penup()
+        artist.goto(star[0], star[1])
+        artist.pendown()
+        
+        # Draw Star
+        artist.pencolor("gold")
+        artist.fillcolor("gold")
+        artist.begin_fill()
+        for _ in range(5):
+            artist.forward(100)
+            artist.right(144)
+        artist.end_fill()
+        
+        # Update Y position if it hasn't reached the target yet
+        if star[1] > star[2]:
+            star[1] -= fall_speed
+            still_moving = True
+        else:
+            star[1] = star[2] # Lock it exactly at the target
+
+    wn.update()
+    
+    # stop loop once stars reach pos
+    if not still_moving:
+        falling = False
+
+wn.mainloop()
